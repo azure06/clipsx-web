@@ -1,6 +1,7 @@
 import { documentationConfig } from '@/config/site';
 import type { Locale } from '@/i18n/config';
 import { l, pick, type Localized } from './marketing';
+import { clipboardRecovery } from './blog-recovery';
 import { localMessageRewrite } from './blog-rewrite';
 
 export type BlogLink = { label: Localized; href: string };
@@ -940,7 +941,7 @@ const windowsClipboardNotWorking: BlogPost = {
   ],
 };
 
-export const blogPosts: BlogPost[] = [localMessageRewrite, localFirst, meaningSearch, extensions, clipboardMcp, windowsClipboardLimit, macClipboardHistory, windowsClipboardNotWorking].sort((a, b) => b.date.localeCompare(a.date));
+export const blogPosts: BlogPost[] = [clipboardRecovery, localMessageRewrite, localFirst, meaningSearch, extensions, clipboardMcp, windowsClipboardLimit, macClipboardHistory, windowsClipboardNotWorking].sort((a, b) => b.date.localeCompare(a.date));
 
 export function blogText(post: BlogPost, locale: Locale): string {
   return [post.title, post.description, post.takeaway,
