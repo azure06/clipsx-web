@@ -941,7 +941,148 @@ const windowsClipboardNotWorking: BlogPost = {
   ],
 };
 
-export const blogPosts: BlogPost[] = [clipboardRecovery, localMessageRewrite, localFirst, meaningSearch, extensions, clipboardMcp, windowsClipboardLimit, macClipboardHistory, windowsClipboardNotWorking].sort((a, b) => b.date.localeCompare(a.date));
+const aiClipboardComparison: BlogPost = {
+  slug: "ai-clipboard-managers-compared",
+  date: "2026-12-05",
+  topic: l("Comparisons", "比較"),
+  title: l("AI clipboard managers compared: what the AI does, what it costs, and what happens to your secrets", "AIクリップボードマネージャーを比較：AIが実際に行うこと、価格、そして秘密情報の扱い"),
+  description: l("Eight AI clipboard managers compared on what the AI actually does, what each one costs, how they treat copied passwords and keys, and which ones offer MCP.", "AIクリップボードマネージャー8製品を、AIが実際に行うこと、価格、コピーしたパスワードやキーの扱い、MCPへの対応という観点で比較します。"),
+  takeaway: l("Start free: ClipsX, Clipth, Advanced Paste and the free Clypy plan cover the four AI jobs between them. Pay only for a specific need, such as phone sync or the stronger secret handling in Stashcut and RAAD.", "まずは無料から始めましょう。ClipsX、Clipth、Advanced Paste、Clypyの無料プランで、AIの4つの仕事はひと通りカバーできます。支払うのは、スマホとの同期や、StashcutやRAADの手厚いシークレット保護など、具体的に必要なものがあるときだけで十分です。"),
+  image: {
+    src: "/images/blog/ai-clipboard-managers-compared.webp",
+    width: 1600,
+    height: 900,
+    alt: l("The yellow clipboard mascot compares a row of clipboard tools, with price tags and a padlocked key nearby.", "黄色いクリップボードのマスコットが、値札と南京錠のかかった鍵のそばで、並んだクリップボードツールを見比べている。"),
+    caption: l("Eight AI clipboard managers, four AI jobs, three ways of paying, and one question that matters: what happens to your secrets.", "AIクリップボードマネージャー8製品。AIの仕事は4種類、支払い方法は3通り。そして大切な問いは1つ、秘密情報はどう扱われるのか。"),
+  },
+  sections: [
+    {
+      id: "the-short-answer",
+      title: l("The short answer", "まず結論"),
+      paragraphs: [
+        l("Every clipboard manager now claims to have AI. The word hides four different jobs, three different ways of paying, and very different answers to one awkward question: what happens when you copy a password?", "いまや、どのクリップボードマネージャーもAI搭載をうたいます。しかし、その一言の裏には、4種類の異なる仕事、3通りの支払い方法、そして「パスワードをコピーしたらどうなるのか」という厄介な問いへの、製品ごとにまったく違う答えが隠れています。"),
+        l("The short answer first. If you want AI features and pay nothing, ClipsX, Clipth and PowerToys Advanced Paste are free, and Clypy keeps its local history and search free. If you want the strongest protection for copied secrets, Stashcut, RAAD and Clipth are ahead of the rest. If you want your AI assistant to read and write your clipboard, six of the eight tools here now offer MCP. And if you do not use a Mac, your shortlist shrinks fast: most of this category is Mac only.", "結論を先に言います。AI機能が欲しくてお金を払いたくないなら、ClipsX、Clipth、PowerToys Advanced Pasteが無料で、Clypyはローカルの履歴と検索が無料です。コピーした秘密情報の保護を最優先するなら、Stashcut、RAAD、Clipthが一歩先を行きます。AIアシスタントにクリップボードの読み書きをさせたいなら、ここで紹介する8製品のうち6製品がMCPに対応しています。そしてMacを使っていない場合、候補はぐっと絞られます。このカテゴリの多くはMac専用です。"),
+      ],
+    },
+    {
+      id: "the-eight-tools-at-a-glance",
+      title: l("The eight tools at a glance", "8製品を一覧で比較"),
+      paragraphs: [
+        l("Eight tools, four AI jobs, three ways of paying. This table is the whole comparison on one screen, and the sections below unpack each column.", "8製品、AIの仕事は4種類、支払い方法は3通り。この表が比較の全体像です。各列の詳しい内容は、このあとのセクションで説明します。"),
+        l("Prices and features were checked on each maker site on December 5, 2026. Prices in this category change often, so check the maker page before you pay.", "価格と機能は、2026年12月5日に各メーカーの公式サイトで確認しました。このカテゴリの価格は変わりやすいので、支払う前にメーカーのページで最新情報を確認してください。"),
+      ],
+      table: {
+        caption: l("AI clipboard managers compared", "AIクリップボードマネージャーの比較表"),
+        headers: [l("Tool", "ツール"), l("Platforms", "対応プラットフォーム"), l("Price", "価格"), l("What the AI actually does", "AIが実際に行うこと"), l("MCP", "MCP"), l("Secret handling", "シークレットの扱い"), l("Open source", "オープンソース")],
+        rows: [
+          [l("ClipsX", "ClipsX"), l("Windows, macOS, Linux", "Windows、macOS、Linux"), l("Free", "無料"), l("Search by meaning, ask questions with Recall, Rewrite transforms. Runs on your own local Ollama models", "意味による検索、Recallでの質問応答、Rewriteによる書き換え。自分のローカルOllamaモデルで動作"), l("Read and write, 8 tools, off by default", "読み取りと書き込み、ツール8種類、初期状態はオフ"), l("No automatic detection or redaction", "自動の検出やマスキングはなし"), l("Yes, Apache-2.0", "はい、Apache-2.0")],
+          [l("Stashcut", "Stashcut"), l("macOS", "macOS"), l("€2.99 a month", "月額2.99ユーロ"), l("Search by meaning with a built in model, Ask with citations, five AI actions, screenshot text recognition", "内蔵モデルによる意味検索、出典付きのAsk、AIアクション5種類、スクリーンショットの文字認識"), l("Read only, 3 tools, off by default", "読み取りのみ、ツール3種類、初期状態はオフ"), l("Detects secrets at copy time and keeps them out of history. Paste guard warns before risky pastes", "コピー時にシークレットを検出して履歴に入れない。貼り付けガードが危険な貼り付けの前に警告"), l("No", "いいえ")],
+          [l("RAAD", "RAAD"), l("macOS", "macOS"), l("Subscription, or one time Lifetime", "サブスクリプション、または買い切りのLifetime"), l("Search by meaning on device. No built in assistant. Your AI tools do the asking through MCP", "端末上の意味検索。アシスタントは内蔵せず、質問はMCP経由で自分のAIツールが行う"), l("Read and write, write is opt in with an audit trail", "読み取りと書き込み。書き込みはオプトインで監査証跡あり"), l("Redacts keys and tokens before storage. Ignores password managers", "保存前にキーやトークンをマスキング。パスワードマネージャーからのコピーは無視"), l("No", "いいえ")],
+          [l("Clypy", "Clypy"), l("macOS, Windows, Linux, iOS, Android", "macOS、Windows、Linux、iOS、Android"), l("Free local. Pro $29.99 once, $19.99 on offer at the time of writing", "ローカル利用は無料。Proは買い切り29.99ドル、確認時はセール価格19.99ドル"), l("Search by meaning and text recognition in images, on device. Agent memory through MCP", "端末上の意味検索と画像の文字認識。MCP経由でエージェントのメモリにも"), l("Read and write, Pro only", "読み取りと書き込み、Proのみ"), l("Secrets never show up in agent search results. Sync is end to end encrypted", "シークレットはエージェントの検索結果に決して表示されない。同期はエンドツーエンド暗号化"), l("No", "いいえ")],
+          [l("Paste", "Paste"), l("macOS, iOS, iPadOS", "macOS、iOS、iPadOS"), l("$2.49 a month, $29.99 billed annually. Lifetime plan exists", "月額2.49ドル、年払い29.99ドル。Lifetimeプランもあり"), l("Suggests what you will paste next and offers writing tools, both via Apple Intelligence. Text search inside screenshots", "Apple Intelligenceによる次に貼る内容の提案と文章作成ツール。スクリーンショット内のテキスト検索"), l("Read and write, search plus organising into pinboards", "読み取りと書き込み、検索とピンボードへの整理"), l("Rules to ignore passwords and sensitive apps. Option to ignore confidential content", "パスワードや機密性の高いアプリを無視するルール。機密コンテンツを無視する設定も"), l("No", "いいえ")],
+          [l("Pickclip", "Pickclip"), l("macOS", "macOS"), l("$10 once, early pricing", "買い切り10ドル、アーリープライシング"), l("AI actions on anything you copy, search by meaning, screenshot OCR, dictation. Apple Intelligence or your local Ollama", "コピーした内容へのAIアクション、意味検索、スクリーンショットのOCR、音声入力。Apple IntelligenceまたはローカルのOllama"), l("Read and write, off by default, token protected", "読み取りと書き込み、初期状態はオフ、トークンで保護"), l("Password manager and concealed clips are never shared with agents", "パスワードマネージャーと非表示クリップはエージェントに共有されない"), l("No", "いいえ")],
+          [l("Clipth", "Clipth"), l("macOS", "macOS"), l("Free", "無料"), l("Offline search by meaning with Apple NLEmbedding, OCR indexing. No chat assistant", "Apple NLEmbeddingによるオフラインの意味検索、OCRインデックス。チャット型アシスタントはなし"), l("Read and write, answers redacted by default", "読み取りと書き込み、回答は初期状態でマスキング済み"), l("Automatic redaction in the app, in exports and in MCP answers", "アプリ内、エクスポート、MCPの回答で自動マスキング"), l("Yes, MIT", "はい、MIT")],
+          [l("PowerToys Advanced Paste", "PowerToys Advanced Paste"), l("Windows", "Windows"), l("Free", "無料"), l("Paste time transforms with a model you choose, online or local. Local OCR. No history search of its own", "選んだモデルによる貼り付け時の変換、オンラインまたはローカル。ローカルOCR。独自の履歴検索はなし"), l("None", "なし"), l("No secret detection documented", "シークレット検出の記載なし"), l("Yes, MIT", "はい、MIT")],
+        ],
+      },
+    },
+    {
+      id: "what-ai-means",
+      title: l("What AI means in a clipboard manager", "クリップボードマネージャーにおけるAIとは"),
+      paragraphs: [
+        l("The label covers four separate jobs. Most tools do one or two of them. Only a few do all four.", "AIという言葉は、4つの別々の仕事をまとめたものです。ほとんどの製品はそのうち1つか2つしか行いません。4つすべてを行う製品は少数です。"),
+        l("The first job is search by meaning. You type what you remember, in your own words, and the tool finds the clip even when the words do not match. ClipsX, Stashcut, RAAD, Clypy, Pickclip and Clipth all do this. In most of them the matching runs on your own machine. ClipsX uses an embedding model you pick yourself from Ollama. Stashcut and Clipth ship a model inside the app. Pickclip uses Apple Intelligence or your local Ollama.", "1つ目の仕事は、意味による検索です。覚えている内容を自分の言葉で入力すると、単語が一致しなくても目的のクリップを見つけます。ClipsX、Stashcut、RAAD、Clypy、Pickclip、Clipthがこれに対応しています。マッチング処理は、ほとんどの製品で自分のマシン上で動きます。ClipsXはOllamaから自分で選んだ埋め込みモデルを使います。StashcutとClipthはモデルをアプリに内蔵しています。PickclipはApple Intelligenceか、ローカルのOllamaを使います。"),
+        l("The second job is asking your clipboard questions. You ask in plain language and get an answer built from your history, ideally with links back to the clips it used. Stashcut does this with citations. ClipsX does it with Recall, which traces each answer back to the source clips. Both need a chat model. In ClipsX that model is your own local Ollama setup.", "2つ目の仕事は、クリップボードへの質問です。普通の言葉で質問すると、履歴をもとに作られた答えが返ってきます。理想は、根拠になったクリップへのリンク付きです。Stashcutは出典付きでこれを行います。ClipsXはRecallで行い、各回答を元のクリップまでたどれるようにしています。どちらもチャットモデルが必要です。ClipsXの場合、そのモデルは自分のローカルOllama環境です。"),
+        l("The third job is transforming text as you copy or paste it. Summarise this. Fix the spelling. Translate it. Pickclip builds its whole interface around actions like these, and lets you describe your own in plain English. Stashcut offers five built in actions. ClipsX has Rewrite for messages you copied. PowerToys Advanced Paste does transforms at paste time, with a model provider you choose.", "3つ目の仕事は、コピーや貼り付けのときのテキスト変換です。要約する。誤字を直す。翻訳する。Pickclipはこうしたアクションを中心にインターフェース全体を作っていて、自分のアクションを平易な英語で説明して作ることもできます。Stashcutには5つの内蔵アクションがあります。ClipsXには、コピーしたメッセージ向けのRewriteがあります。PowerToys Advanced Pasteは、選んだモデルプロバイダーを使って貼り付け時に変換します。"),
+        l("The fourth job is reading screenshots. You copy an image, and the text inside it becomes searchable. Stashcut, Clypy, Paste, Pickclip, Clipth and Advanced Paste all read text in images in some form. RAAD makes screenshots searchable by the text inside them too.", "4つ目の仕事は、スクリーンショットの読み取りです。画像をコピーすると、その中の文字が検索できるようになります。Stashcut、Clypy、Paste、Pickclip、Clipth、Advanced Pasteはいずれも何らかの形で画像内の文字を読み取ります。RAADも、スクリーンショットをその中の文字で検索できるようにします。"),
+        l("One honest note. None of this needs a cloud account by itself. The split in this category is not AI versus no AI. It is local models versus remote ones, and most of these tools let you stay local if you want to.", "正直な注意を1つ。これらの機能は、それ自体ではクラウドのアカウントを必要としません。このカテゴリの分かれ目は、AIがあるかないかではありません。ローカルのモデルか、リモートのモデルかです。そして、ほとんどの製品は、望めばローカルだけで使い続けられます。"),
+      ],
+    },
+    {
+      id: "the-price-ladder",
+      title: l("The price ladder", "価格の段階"),
+      paragraphs: [
+        l("The free rung is stronger than it used to be. ClipsX costs nothing and has no paid tier. Clipth costs nothing. Advanced Paste costs nothing because it is part of Microsoft PowerToys. Clypy keeps unlimited local history, search by meaning and image text recognition in its free plan, and charges only for sync and agent access.", "無料の段は、以前より強力になりました。ClipsXは完全無料で、有料プランはありません。Clipthも無料です。Advanced PasteはMicrosoft PowerToysの一部なので無料です。Clypyは、無制限のローカル履歴、意味による検索、画像の文字認識を無料プランに含め、課金するのは同期とエージェント連携だけです。"),
+        l("The middle rung is the one time payment, roughly ten to thirty dollars. Pickclip is $10 once at its early pricing. Clypy Pro is $29.99 once, listed at $19.99 on offer when we checked, and it covers every platform including phones. Paste also sells a Lifetime plan next to its subscription, although its pricing page does not state the Lifetime price.", "真ん中の段は、買い切りでおおよそ10ドルから30ドルです。Pickclipはアーリープライシングで買い切り10ドル。Clypy Proは買い切り29.99ドルで、確認時はセールで19.99ドルと表示され、スマホを含むすべてのプラットフォームで使えます。Pasteもサブスクリプションの横にLifetimeプランを販売していますが、価格ページにはLifetimeの価格が書かれていません。"),
+        l("The top rung is the subscription. Stashcut is €2.99 a month, billed monthly, covering up to three Macs. Paste is $2.49 a month, billed as $29.99 a year. RAAD sells a Personal subscription next to its Lifetime option, with prices shown in your local currency.", "一番上の段はサブスクリプションです。Stashcutは月額2.99ユーロの月払いで、最大3台のMacで使えます。Pasteは月額2.49ドルで、請求は年29.99ドルです。RAADはLifetimeの選択肢の横にPersonalサブスクリプションを販売していて、価格は現地通貨で表示されます。"),
+        l("What does the subscription buy you? Mostly polish, sync when it exists, and a maker who answers the mail. Stashcut says this plainly on its pricing page. What it does not buy is a different kind of AI. The free tools in this list run the same four jobs.", "サブスクリプションで買えるものは何でしょうか。主に、磨き上げられた使い心地、存在する場合は同期、そしてメールに答えてくれるメーカーです。Stashcutは価格ページでこの点を率直に述べています。買えないのは、別種のAIです。このリストの無料製品も、同じ4つの仕事をこなします。"),
+      ],
+    },
+    {
+      id: "the-secrets-question",
+      title: l("The secrets question", "シークレットをどう扱うか"),
+      paragraphs: [
+        l("A clipboard sees everything. Passwords, API keys, card numbers, one time codes. What each tool does with them is the biggest real difference in this comparison.", "クリップボードはすべてを見ています。パスワード、APIキー、カード番号、ワンタイムコード。それらをどう扱うかが、この比較でいちばん大きな実質的な違いです。"),
+        l("Stashcut detects secrets the moment you copy them and keeps them out of history. It also warns you before you paste something that looks like a credential into a chat, a terminal or a browser. RAAD strips keys and tokens before they reach storage, ignores copies from password managers, and never records anything an app marks as concealed. Clipth masks API keys, passwords and phone numbers everywhere it shows your history, including in exports and in the answers it gives to AI agents.", "Stashcutは、コピーした瞬間にシークレットを検出して、履歴に入れません。認証情報らしい内容をチャットやターミナル、ブラウザーに貼り付けようとすると、事前に警告もします。RAADは、キーやトークンを保存前に取り除き、パスワードマネージャーからのコピーを無視し、アプリが非表示とマークした内容は一切記録しません。Clipthは、APIキーやパスワード、電話番号を、履歴を表示するすべての場所でマスクします。エクスポートやAIエージェントへの回答も含まれます。"),
+        l("The rest are thinner. Clypy keeps secrets out of what agents find through its search. Pickclip never shares password manager or concealed clips with agents. Paste lets you set rules to ignore passwords and sensitive apps. Advanced Paste documents no secret detection at all.", "残りの製品は薄めです。Clypyは、エージェントが検索で見つける範囲からシークレットを外しています。Pickclipは、パスワードマネージャーと非表示クリップをエージェントに共有しません。Pasteは、パスワードや機密性の高いアプリを無視するルールを設定できます。Advanced Pasteには、シークレット検出の記載がまったくありません。"),
+        l("ClipsX belongs in the thinner group, and this article would not be honest without saying so. ClipsX keeps your history on your device and never sends it to a server. But it does not detect or redact secrets automatically today. Stashcut, RAAD and Clipth are ahead here. If you copy credentials all day, weigh that before the price.", "ClipsXは薄い方のグループに入ります。この記事が正直であるためには、それを言わなければなりません。ClipsXは履歴を端末上に保持し、サーバーに送ることは決してありません。しかし現時点では、シークレットの自動検出やマスキングは行いません。この点ではStashcut、RAAD、Clipthが先を行っています。一日中認証情報をコピーする人は、価格の前にこの点を比べてください。"),
+      ],
+    },
+    {
+      id: "mcp-compared",
+      title: l("MCP compared", "MCPを比べる"),
+      paragraphs: [
+        l("MCP is the standard that lets an AI assistant use tools outside its own chat. In this category it means Claude Code, Codex, Cursor and similar tools can work with your clipboard history.", "MCPは、AIアシスタントが自分のチャットの外にあるツールを使えるようにする標準規格です。このカテゴリでは、Claude Code、Codex、Cursorのようなツールが、あなたのクリップボード履歴を扱えるようになることを意味します。"),
+        l("A year ago this was rare. Now six of the eight tools here ship it. The difference is what the agent is allowed to do.", "1年前は珍しい機能でした。いまは、ここで紹介する8製品のうち6製品が搭載しています。違いは、エージェントに何を許可するかです。"),
+        l("Read only is the cautious end. Stashcut gives agents three tools: search, fetch one clipping, and see the newest ones. It cannot write, delete or paste. Its server is off by default.", "読み取り専用は慎重な側です。Stashcutはエージェントに3つのツールを与えます。検索、クリップ1件の取得、最新のクリップの表示です。書き込み、削除、貼り付けはできません。サーバーは初期状態ではオフです。"),
+        l("Read and write is the useful end, and it needs trust. ClipsX offers eight tools. Five read. Three write: creating clips, organising them, and undoing an agent action. The server is off by default, runs only on your own machine, and read only is the default grant. RAAD makes write access opt in and logs every write in an audit trail. Clypy lets agents save clips and search them later, as a shared memory between tools, and keeps secrets out of the results. Pickclip lets agents run your actions on clips and put results back on your clipboard. Clipth lets agents tag, pin, delete and create snippets, with protected clips redacted in its answers unless you opt in to raw access. Paste lets agents search and organise items into pinboards.", "読み書きできる側は便利ですが、信頼が必要です。ClipsXは8つのツールを提供します。5つが読み取り用です。3つが書き込み用で、クリップの作成、整理、エージェントの操作の取り消しができます。サーバーは初期状態ではオフで、自分のマシン上でのみ動き、初期の権限は読み取り専用です。RAADは書き込みをオプトインにし、すべての書き込みを監査証跡に記録します。Clypyは、エージェントがクリップを保存してあとで検索できるようにし、ツール間で共有するメモリとして使わせます。そして結果からシークレットを外します。Pickclipは、エージェントがクリップにアクションを実行し、結果をクリップボードに戻せるようにします。Clipthは、エージェントによるタグ付け、ピン留め、削除、スニペットの作成を許可し、保護されたクリップは、未加工のアクセスを選ばない限り回答の中でマスクされます。Pasteは、エージェントが項目を検索し、ピンボードに整理できるようにします。"),
+        l("Advanced Paste has no MCP. Its AI path is the model provider you plug into PowerToys itself.", "Advanced PasteにMCPはありません。そのAIの経路は、PowerToys自体に接続するモデルプロバイダーです。"),
+      ],
+    },
+    {
+      id: "which-one-fits-whom",
+      title: l("Which one fits whom", "誰にどれが向くか"),
+      paragraphs: [
+        l("If you use Windows or Linux, start with ClipsX or Clypy. Advanced Paste is worth having on Windows for transforms and OCR, but it keeps no searchable history of its own, so it pairs with a history tool rather than replacing one.", "WindowsやLinuxを使うなら、まずClipsXかClypyです。Advanced Pasteは、変換とOCRのためにWindowsに入れておく価値がありますが、検索できる独自の履歴を持たないため、履歴ツールと組み合わせるものであって、置き換えるものではありません。"),
+        l("If you are Mac only and copy secrets all day, look at Stashcut or RAAD first. Their secret handling is the best in this list, and both keep everything on the Mac.", "Macだけで、一日中シークレットをコピーするなら、まずStashcutかRAADを見てください。シークレットの扱いはこのリストで最良で、どちらもすべてをMac上に保持します。"),
+        l("If you want an iPhone in the picture, the choice narrows to Paste and Clypy. Paste syncs through iCloud inside the Apple world. Clypy syncs across Apple, Windows, Linux and Android with end to end encryption, and its local plan is free.", "iPhoneも含めたい場合、選択肢はPasteとClypyに絞られます。PasteはAppleの世界の中でiCloud経由で同期します。ClypyはApple、Windows、Linux、Androidの間でエンドツーエンド暗号化つきで同期し、ローカルプランは無料です。"),
+        l("If you want to read the source code of the tool that holds your history, the open source options are ClipsX, Clipth and PowerToys. Clipth is Mac only. ClipsX is the only one of the three that runs on Windows, macOS and Linux with search by meaning and MCP built in.", "履歴を預けるツールのソースコードを読みたい場合、オープンソースの選択肢はClipsX、Clipth、PowerToysです。ClipthはMac専用です。ClipsXは3つのうち唯一、Windows、macOS、Linuxで動き、意味による検索とMCPを内蔵しています。"),
+        l("If you want AI actions at the moment you copy, Pickclip is built for exactly that, at $10 once, as long as your Mac runs macOS 26 on Apple Silicon.", "コピーした瞬間にAIアクションを使いたいなら、Pickclipはまさにそのために作られています。買い切り10ドルで、MacがApple Silicon上のmacOS 26で動いていることが条件です。"),
+      ],
+    },
+    {
+      id: "where-clipsx-wins-and-loses",
+      title: l("Where ClipsX wins, and where it loses", "ClipsXが勝つところ、負けるところ"),
+      paragraphs: [
+        l("ClipsX wins on reach and price. It is free, with no paid tier and no account needed for the app itself. It runs on Windows, macOS and Linux. It is open source under Apache-2.0, so anyone can read what it does with your history. Its MCP server has the widest tool set in this list, and Recall answers questions with the source clips attached, so you can check the answer instead of trusting it.", "ClipsXが勝つのは、対応範囲と価格です。無料で、有料プランはなく、アプリ自体にアカウントは不要です。Windows、macOS、Linuxで動きます。Apache-2.0のオープンソースなので、履歴をどう扱うかは誰でも読んで確認できます。MCPサーバーはこのリストで最もツールが豊富で、Recallは元のクリップを添えて質問に答えるので、答えを鵜呑みにせず自分で確かめられます。"),
+        l("ClipsX loses in four places, plainly. It has no mobile app, while Paste and Clypy both reach your phone. It has no clipboard sync, while Clypy syncs across devices and Paste syncs inside the Apple world. Its secret handling is behind Stashcut, RAAD and Clipth, as the secrets section above says. And it is a young project. Clipth also means ClipsX is no longer the only free open source option with search by meaning and MCP, although Clipth is Mac only.", "ClipsXが負けるのは、率直に4点です。モバイルアプリがありません。PasteもClypyもスマホに届きます。クリップボードの同期もありません。Clypyは端末間で同期し、PasteはAppleの世界の中で同期します。シークレットの扱いは、上のセクションで述べたとおり、Stashcut、RAAD、Clipthの後ろです。そして、若いプロジェクトです。さらにClipthの登場で、意味による検索とMCPを備えた無料のオープンソースはClipsXだけではなくなりました。ただしClipthはMac専用です。"),
+        l("If those losses do not bite you, ClipsX is free at clipsx.app, and the source is on GitHub.", "それらの弱点が気にならないなら、ClipsXはclipsx.appで無料で入手でき、ソースはGitHubにあります。"),
+      ],
+      links: [
+        { label: l("Download ClipsX", "ClipsX をダウンロード"), href: "/download" },
+        { label: l("ClipsX on GitHub", "GitHub の ClipsX"), href: "https://github.com/azure06/clipsx" },
+      ],
+    },
+    {
+      id: "faq",
+      title: l("Frequently asked questions", "よくある質問"),
+      paragraphs: [
+        l("Is an AI clipboard manager worth paying for?", "AIクリップボードマネージャーに本当にお金を払う価値はありますか？"),
+        l("For most people, start free. ClipsX, Clipth, Advanced Paste and the free Clypy plan cover search by meaning, transforms and screenshot text between them. Pay when a specific thing you need sits behind the price, such as phone sync, or the secret handling in Stashcut and RAAD.", "ほとんどの人は、まず無料から始めてください。ClipsX、Clipth、Advanced Paste、Clypyの無料プランで、意味による検索、変換、スクリーンショットの文字認識はひと通りカバーできます。支払うのは、スマホとの同期や、StashcutとRAADのシークレット保護など、必要な具体的なものが価格の向こうにあるときです。"),
+        l("Which of these work on Windows or Linux?", "WindowsやLinuxでも使えるのは、この中のどれですか？"),
+        l("ClipsX and Clypy run on Windows, macOS and Linux, and Clypy adds iPhone and Android. Advanced Paste is Windows only. The other five are Mac only, and Paste adds iPhone and iPad.", "ClipsXとClypyはWindows、macOS、Linuxで動き、ClypyはiPhoneとAndroidにも対応します。Advanced PasteはWindows専用です。残りの5製品はMac専用で、PasteはiPhoneとiPadにも対応します。"),
+        l("Do these tools send my clipboard to the cloud?", "これらのツールは、私のクリップボードの内容をクラウドに送りますか？"),
+        l("The history stays on your device in all eight tools. What can leave is the text you send to a model. Tools that run local models, such as ClipsX with your Ollama setup, Stashcut with its built in model, or Pickclip with Apple Intelligence, keep that text on your machine too. If a tool offers a remote model endpoint and you choose it, your text goes to that provider.", "履歴は、8製品すべてで端末上に残ります。外に出る可能性があるのは、モデルに送るテキストです。ClipsXと自分のOllama環境、内蔵モデルを使うStashcut、Apple Intelligenceを使うPickclipのように、ローカルのモデルで動くツールは、そのテキストも自分のマシン上に保持します。リモートのモデルの接続先を用意しているツールでそれを選ぶと、テキストはそのプロバイダーに送られます。"),
+        l("What happens when I copy a password?", "パスワードやAPIキーをコピーしたとき、各ツールで何が起こりますか？"),
+        l("It depends on the tool, and the gap is wide. Stashcut keeps detected secrets out of history. RAAD strips keys and tokens before storage and ignores password managers. Clipth masks secrets in what it shows and shares. ClipsX stores what you copy on your device without automatic detection, so treat its history like any other local file for now.", "ツールによって異なり、差は大きいです。Stashcutは、検出したシークレットを履歴に入れません。RAADは保存前にキーやトークンを取り除き、パスワードマネージャーを無視します。Clipthは、表示や共有の場面でシークレットをマスクします。ClipsXは、コピーした内容を自動検出なしで端末上に保存するので、当面は履歴を他のローカルファイルと同じように扱ってください。"),
+        l("What is MCP, explained in plain words?", "MCPとはそもそも何ですか？平たく言うと、どういう仕組みですか？"),
+        l("It is a standard plug that lets an AI assistant use another app as a tool. Here, it means an assistant like Claude Code or Codex can search your clipboard history instead of you pasting the same context into every chat. The tools differ in whether the assistant can only read, or can also create and organise clips, and every server in this list is off or limited by default.", "AIアシスタントが別のアプリをツールとして使えるようにする、標準の接続口です。ここでは、Claude CodeやCodexのようなアシスタントが、クリップボード履歴を検索できるようになることを意味します。同じ内容を毎回チャットに貼り直す必要がなくなります。ツールごとに、アシスタントが読み取りだけか、クリップの作成や整理までできるかが異なり、このリストのサーバーはすべて初期状態ではオフか、制限付きです。"),
+        l("Which one should a developer pick?", "ふだんAIアシスタントを使う開発者は、まずどれを選ぶべきですか？"),
+        l("If your assistant is already part of your day, pick by MCP depth and platform. ClipsX gives the most tools and runs everywhere desktop. RAAD gives an audit trail for writes. Clypy gives agents a memory shared across your devices. Stashcut is the pick when the agent should never be able to change anything.", "アシスタントがすでに日常の一部なら、MCPの深さとプラットフォームで選んでください。ClipsXはツール数が最も多く、デスクトップのどこでも動きます。RAADは書き込みに監査証跡を残します。Clypyは、エージェントに端末間で共有するメモリを与えます。Stashcutは、エージェントに決して変更させたくない場合の選択です。"),
+      ],
+      links: [
+        { label: l("Search by meaning with a local model", "ローカルモデルで意味から検索する"), href: "/blog/meaning-search-with-ollama" },
+      ],
+    },
+  ],
+  resources: [
+    { label: l("Download ClipsX", "ClipsX をダウンロード"), href: "/download" },
+    { label: l("Connect your assistant to your clipboard with MCP", "MCPでアシスタントをクリップボードにつなぐ"), href: "/blog/connect-your-assistant-to-clipboard-with-mcp" },
+    { label: l("ClipsX on GitHub", "GitHub の ClipsX"), href: "https://github.com/azure06/clipsx" },
+  ],
+};
+
+export const blogPosts: BlogPost[] = [clipboardRecovery, localMessageRewrite, localFirst, meaningSearch, extensions, clipboardMcp, windowsClipboardLimit, macClipboardHistory, windowsClipboardNotWorking, aiClipboardComparison].sort((a, b) => b.date.localeCompare(a.date));
 
 export function blogText(post: BlogPost, locale: Locale): string {
   return [post.title, post.description, post.takeaway,
