@@ -251,10 +251,6 @@ html:not(.dark) .ex-page {
   border-radius: 0.45rem;
   font: 800 0.72rem/1 var(--font-mono);
 }
-.ex-mini-mermaid {
-  color: #c4b5fd;
-  background: #8b5cf620;
-}
 .ex-mini-jwt {
   color: #f9a8d4;
   background: #ec489920;
@@ -328,28 +324,6 @@ html:not(.dark) .ex-page {
   color: #86efac;
   font-size: 0.52rem;
   font-style: normal;
-}
-.ex-diagram {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.45rem;
-  min-height: 9rem;
-  padding: 0.7rem;
-}
-.ex-diagram span {
-  padding: 0.5rem 0.6rem;
-  border: 1px solid #8b5cf655;
-  border-radius: 0.42rem;
-  background: #8b5cf615;
-  color: #ddd6fe;
-  font-size: 0.56rem;
-  font-weight: 700;
-}
-.ex-diagram i {
-  width: 1.1rem;
-  height: 1px;
-  background: #818cf8;
 }
 .ex-jwt {
   padding: 0.85rem;

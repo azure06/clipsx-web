@@ -39,7 +39,7 @@ const content = {
     ways: [
       [
         "Recognize",
-        "Detect a URL, token, diagram, or structured value and attach useful context.",
+        "Detect a URL, token, or structured value and attach useful context.",
       ],
       [
         "Present",
@@ -59,12 +59,6 @@ const content = {
     catalogBody:
       "Each package solves a recognizable clipboard task. Nothing is installed by default, so you choose what belongs in your workflow.",
     catalog: [
-      [
-        "Mermaid",
-        "Turn standalone Mermaid or a diagram inside Markdown into a navigable, theme-aware preview.",
-        "Offline renderer",
-        "diagram",
-      ],
       [
         "JWT Inspector",
         "Read headers and claims locally while keeping one crucial distinction clear: decoded does not mean verified.",
@@ -142,7 +136,7 @@ const content = {
     ways: [
       [
         "認識",
-        "URL、トークン、図、構造化データを検出し、役立つ情報を付けます。",
+        "URL、トークン、構造化データを検出し、役立つ情報を付けます。",
       ],
       ["表示", "アプリのテーマに沿ったバッジや詳細ビューを追加します。"],
       ["変換", "保存やコピーの前に確認できる、一時的な結果を作ります。"],
@@ -153,12 +147,6 @@ const content = {
     catalogBody:
       "各パッケージは具体的なクリップボード作業を解決します。最初から導入されるものはなく、必要なものだけを選べます。",
     catalog: [
-      [
-        "Mermaid",
-        "Mermaid 単体や Markdown 内の図を、テーマ対応の操作しやすいプレビューにします。",
-        "オフライン表示",
-        "diagram",
-      ],
       [
         "JWT Inspector",
         "ヘッダーとクレームをローカルで確認します。デコードと検証の違いも明確に示します。",
@@ -347,10 +335,10 @@ export default async function ExtensionsPage({
           </div>
           <div className="ex-permission-window">
             <div className="ex-permission-head">
-              <div className="ex-package-mark">M</div>
+              <div className="ex-package-mark">{"{·}"}</div>
               <div>
-                <strong>Mermaid</strong>
-                <span>infiniti.mermaid · v1.0.1</span>
+                <strong>JWT Inspector</strong>
+                <span>infiniti.jwt-inspector · v2.0.0</span>
               </div>
               <PackageCheck size={18} />
             </div>
@@ -364,11 +352,11 @@ export default async function ExtensionsPage({
             <div className="ex-permission-row">
               <Fingerprint size={16} />
               <span>SHA-256</span>
-              <code>89d4…2ac1</code>
+              <code>cbf4…c21a</code>
             </div>
             <div className="ex-permission-ok">
               <Check size={15} />
-              {locale === "ja" ? "オフラインで表示します" : "Renders offline"}
+              {locale === "ja" ? "オフラインで解析します" : "Inspects offline"}
             </div>
           </div>
         </div>

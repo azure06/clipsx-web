@@ -64,9 +64,9 @@ export const productJourneys = {
     },
     extensions: {
       title: "Turn a copy into the next useful thing.",
-      body: "Visualize a Mermaid diagram without an LLM, or use Rewrite to change a note with your configured generation model. Review each package's permissions and the result before reuse.",
+      body: "Use Rewrite to change a note with your configured generation model. ClipsX also includes a Mermaid diagram preview that runs offline.",
       requirement: "Optional · requirements depend on the package",
-      visual: "Mermaid · no LLM required", transform: "Rewrite · generation required",
+      visual: "Mermaid · built-in preview", transform: "Rewrite · generation required",
       before: "Please send the updated meeting agenda before Thursday.",
       after: "Send the updated agenda before Thursday.",
       explore: "Explore Extensions", setup: "Try an extension",
@@ -99,9 +99,9 @@ export const productJourneys = {
     },
     extensions: {
       title: "コピーを、次の作業に役立つ形へ。",
-      body: "LLMなしでMermaidの図を表示したり、設定した生成モデルでRewriteの文章変換を試せます。パッケージの権限と結果を確認してから再利用してください。",
+      body: "Rewriteでは、設定した生成モデルで文章を書き換えられます。ClipsXに内蔵されたMermaidプレビューはオフラインで使えます。",
       requirement: "任意機能 · 必要条件はパッケージごとに異なります",
-      visual: "Mermaid · LLM不要", transform: "Rewrite · 生成が必要",
+      visual: "Mermaid · 内蔵プレビュー", transform: "Rewrite · 生成が必要",
       before: "木曜日までに更新した会議の議題を送ってください。",
       after: "木曜日までに更新した議題を送ってください。",
       explore: "拡張機能を見る", setup: "拡張機能を試す",

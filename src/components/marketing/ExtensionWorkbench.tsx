@@ -15,13 +15,6 @@ import type { Locale } from "@/i18n/config";
 const examples = {
   en: [
     {
-      id: "mermaid",
-      label: "Mermaid",
-      kind: "Renderer",
-      source: "graph LR\n  Copy --> Understand\n  Understand --> Act",
-      result: "diagram",
-    },
-    {
       id: "jwt",
       label: "JWT Inspector",
       kind: "Inspector",
@@ -37,13 +30,6 @@ const examples = {
     },
   ],
   ja: [
-    {
-      id: "mermaid",
-      label: "Mermaid",
-      kind: "表示",
-      source: "graph LR\n  コピー --> 理解\n  理解 --> 操作",
-      result: "diagram",
-    },
     {
       id: "jwt",
       label: "JWT Inspector",
@@ -116,10 +102,8 @@ export function ExtensionWorkbench({ locale }: { locale: Locale }) {
               <span className={`ex-mini-mark ex-mini-${candidate.id}`}>
                 {candidate.id === "jwt" ? (
                   <Braces size={14} />
-                ) : candidate.id === "data" ? (
-                  <FileCode2 size={14} />
                 ) : (
-                  "M"
+                  <FileCode2 size={14} />
                 )}
               </span>
               <span>
@@ -144,10 +128,8 @@ export function ExtensionWorkbench({ locale }: { locale: Locale }) {
               <span className={`ex-mini-mark ex-mini-${item.id}`}>
                 {item.id === "jwt" ? (
                   <Braces size={14} />
-                ) : item.id === "data" ? (
-                  <FileCode2 size={14} />
                 ) : (
-                  "M"
+                  <FileCode2 size={14} />
                 )}
               </span>
               <b>{item.label}</b>
@@ -156,15 +138,6 @@ export function ExtensionWorkbench({ locale }: { locale: Locale }) {
                 {locale === "ja" ? "適用中" : "Applied"}
               </em>
             </div>
-            {item.result === "diagram" && (
-              <div className="ex-diagram">
-                <span>Copy</span>
-                <i />
-                <span>Understand</span>
-                <i />
-                <span>Act</span>
-              </div>
-            )}
             {item.result === "jwt" && (
               <div className="ex-jwt">
                 <div>
