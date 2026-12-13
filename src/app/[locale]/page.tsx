@@ -1,7 +1,6 @@
 import { HomeWorkflows } from '@/components/marketing/HomeWorkflows';
 import { assertLocale } from '@/i18n/validate';
 import {
-  ArrowDown,
   ArrowRight,
   Blocks,
   Code2,
@@ -14,6 +13,7 @@ import { setRequestLocale } from "next-intl/server";
 import type { Metadata } from "next";
 import { Link } from "@/i18n/routing";
 import { HomePreview } from "@/components/marketing/HomePreview";
+import { HomeVideo } from "@/components/marketing/HomeVideo";
 import { getDocumentationConfig, siteConfig } from "@/config/site";
 import { jsonLd, localizedUrl, pageMetadata } from '@/lib/seo';
 import type { Locale } from "@/i18n/config";
@@ -27,7 +27,6 @@ const copy = {
     intro:
       "The desktop clipboard for everything worth keeping. Find that link, bring back an idea, and turn what you copy into what you need next.",
     download: "Download ClipsX",
-    tour: "Take a closer look",
     noteItems: ["Free", "Local storage", "No account needed"],
     preview: "A little less searching. A lot more doing.",
     previewNote: "Interactive preview · Sample content",
@@ -79,7 +78,6 @@ const copy = {
     intro:
       "残しておきたいもののための、デスクトップクリップボード。あのリンクも、ふと思いついたアイデアも。コピーしたものを見つけて、次の作業につなげよう。",
     download: "ClipsX を入手",
-    tour: "使い方を見る",
     noteItems: ["無料", "端末に保存", "アカウント不要"],
     preview: "探す時間を減らして、やりたいことに集中。",
     previewNote: "操作できるプレビュー · サンプルデータ",
@@ -168,10 +166,7 @@ export default async function HomePage({
               {c.download}
               <ArrowRight size={18} />
             </Link>
-            <a href="#closer-look" className="cx-text-link">
-              {c.tour}
-              <ArrowDown size={16} />
-            </a>
+            <HomeVideo locale={locale} />
           </div>
           <div className="cx-hero-badges">
             {c.noteItems.map((item) => (
