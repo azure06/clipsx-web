@@ -11,11 +11,11 @@ export const clipboardRecovery: BlogPost = {
   description: l('Find a missing clip on Windows or Mac, check where the content still exists, and learn what to save before a restart.', 'Windows や Mac で消えたクリップを探し、元の内容が残っている場所や、再起動前に保存しておきたいものを確認します。'),
   takeaway: l('Check the current clipboard and any history that was recording when you copied. If the entry is gone, look for another copy in the original app, a paste destination, or a saved version.', 'まず現在のクリップボードと、コピー時に有効だった履歴を確認します。履歴に見つからなければ、コピー元、貼り付け先、ファイルの過去のバージョンを探しましょう。'),
   image: {
-    src: '/images/blog/clipboard-recovery.webp',
+    src: '/images/blog/clipboard-recovery-detective.webp',
     width: 1600,
     height: 900,
-    alt: l('A magnifier finds a text snippet in its source document beside an empty clipboard slot.', '空になったクリップボードの隣で、虫眼鏡が元の書類に残る文章を見つけるイラスト。'),
-    caption: l('When the history entry is gone, the original document may still have the text.', '履歴から消えても、元の書類に文章が残っている場合があります。'),
+    alt: l('A worried yellow clipboard searches the floor with a magnifying glass while the missing note grins from its forehead.', '黄色いクリップボードが困った顔で虫眼鏡を使って床を探している。探し物の付箋はおでこにくっついて笑っている。'),
+    caption: l('The missing clip might be closer than you think. Check the app you copied it from.', '探している内容は意外と身近に残っているかもしれません。コピー元のアプリを確認してみましょう。'),
   },
   sections: [
     {
