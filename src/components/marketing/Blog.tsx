@@ -1,4 +1,5 @@
 import { localizeDocumentationUrl } from '@/config/site';
+import styles from './Blog.module.css';
 import Image from 'next/image';
 import { ArrowRight } from 'lucide-react';
 import { Link } from '@/i18n/routing';
@@ -19,27 +20,25 @@ export function BlogMeta({ post, locale }: { post: BlogPost; locale: Locale }) {
   </p>;
 }
 
-export function BlogCard({ post, locale, featured = false }: { post: BlogPost; locale: Locale; featured?: boolean }) {
-  return <article className={`marketing-card overflow-hidden ${featured ? 'grid lg:grid-cols-2' : 'flex flex-col'}`}>
-    <div className={featured ? 'relative aspect-video bg-[#111622] lg:aspect-auto' : 'bg-[#f6f8fc]'}>
-      {featured
-        ? <Image src={post.image.src} fill alt={pick(post.image.alt, locale)}
-          sizes="(min-width: 1280px) 624px, (min-width: 1024px) 50vw, 100vw"
-          preload className="object-cover" />
-        : <Image src={post.image.src} width={post.image.width} height={post.image.height} alt={pick(post.image.alt, locale)}
-          sizes="(min-width: 1280px) 624px, (min-width: 768px) 50vw, 100vw" className="h-auto w-full" />}
+export function BlogCard({ post, locale, variant = 'related' }: { post: BlogPost; locale: Locale; variant?: 'lead' | 'listing' | 'related' }) {
+  return <article className={styles.card}>
+    <div className={styles.cover}>
+      <Image src={post.image.src} width={post.image.width} height={post.image.height} alt={pick(post.image.alt, locale)}
+        preload={variant === 'lead'}
+        sizes={variant === 'lead' ? '(min-width: 1280px) 624px, (min-width: 768px) 50vw, 100vw'
+          : variant === 'listing' ? '(min-width: 1280px) 400px, (min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw'
+          : '(min-width: 1024px) 500px, (min-width: 768px) 50vw, 100vw'} />
     </div>
-    <div className={`flex flex-1 flex-col ${featured ? 'justify-center p-6 sm:p-10 lg:p-12' : 'p-6 sm:p-8'}`}>
-      {featured && <p className="eyebrow mb-4">{locale === 'ja' ? '最新の記事' : 'Latest article'}</p>}
+    <div className={styles.body}>
+      {variant !== 'related' && <p className={`eyebrow ${styles.latest}`}>{locale === 'ja' ? '最新の記事' : 'Latest article'}</p>}
       <BlogMeta post={post} locale={locale} />
-      <h2 className={`mt-4 font-heading font-bold tracking-tight ${featured ? 'text-2xl sm:text-3xl' : 'text-2xl'}`}>
-        <Link href={`/blog/${post.slug}`} className="focus-ring rounded-sm transition-colors hover:text-(--ui-violet)">{pick(post.title, locale)}</Link>
+      <h2 className="font-heading font-bold tracking-tight">
+        <Link href={`/blog/${post.slug}`}>{pick(post.title, locale)}</Link>
       </h2>
-      <p className="mt-4 leading-7 text-(--ui-text-muted)">{pick(post.description, locale)}</p>
-      <Link href={`/blog/${post.slug}`} aria-label={`${locale === 'ja' ? '記事を読む' : 'Read article'}: ${pick(post.title, locale)}`}
-        className="focus-ring mt-6 inline-flex min-h-11 w-fit items-center gap-2 rounded-md text-sm font-bold text-(--ui-violet)">
-        {locale === 'ja' ? '記事を読む' : 'Read article'}<ArrowRight size={16} aria-hidden="true" />
-      </Link>
+      <p className={styles.summary}>{pick(post.excerpt, locale)}</p>
+      <span aria-hidden="true" className={styles.read}>
+        {locale === 'ja' ? '記事を読む' : 'Read article'}<ArrowRight size={16} />
+      </span>
     </div>
   </article>;
 }

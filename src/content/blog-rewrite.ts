@@ -2,10 +2,12 @@ import type { BlogPost } from './blog';
 import { l } from './marketing';
 
 export const localMessageRewrite: BlogPost = {
+  category: 'ai',
   slug: 'rewrite-work-message-local-ai-windows',
   date: '2026-11-07', modifiedDate: '2026-11-07',
   topic: l('Local AI workflows', 'ローカル AI 活用'),
   title: l('Rewrite work messages with local AI on Windows, macOS, and Linux', 'ローカル AI で仕事のメッセージを推敲する（Windows・macOS・Linux 対応）'),
+  excerpt: l('Polish a draft on your device and check each change before pasting.', '端末内で文章を推敲し、貼り付ける前に変更点を確認しましょう。'),
   description: l('Refine copied messages on-device using Ollama and ClipsX Rewrite across Windows, macOS, and Linux. Compare model suggestions side-by-side, verify factual commitments, and keep full control over what you send.', 'Ollama と ClipsX Rewrite を使い、コピーした下書きをローカル環境で推敲・校正。実際の書き換え例を比較しながら、変更されたニュアンスや要件を確認し、納得した内容だけを安全に貼り付けられます（Windows・macOS・Linux 対応）。'),
   takeaway: l('Let a local LLM propose phrasing improvements without sending your drafts to the cloud. Always compare against the original to ensure deadlines, constraints, and commitments remain intact before pasting.', '下書きを外部クラウドへ送らず、ローカル LLM で言い換え案を生成。原文を手元に残したまま、締め切りや前提条件が勝手に変わっていないか照合し、納得した文章だけをコピー・貼り付けできます。'),
   image: {

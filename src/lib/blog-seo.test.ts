@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { blogPosts } from '@/content/blog';
 import { pick } from '@/content/marketing';
-import { articleMetadata, articleSchema } from './blog-seo';
+import { articleMetadata, articleSchema, blogSchema } from './blog-seo';
 import { localizedUrl } from './seo';
 
 describe('article search and sharing metadata', () => {
@@ -23,5 +23,20 @@ describe('article search and sharing metadata', () => {
     const post = { ...blogPosts[0], modifiedDate: '2026-11-07' };
     expect(articleSchema(post, 'en')).toMatchObject({ datePublished: post.date, dateModified: '2026-11-07' });
     expect(articleMetadata(post, 'en').openGraph).toMatchObject({ publishedTime: post.date, modifiedTime: '2026-11-07' });
+  });
+});
+
+describe('blog index', () => {
+  it.each(['en', 'ja'] as const)('lists every article in display order using canonical %s links', locale => {
+    const schema = blogSchema(blogPosts, locale, 'Blog', 'ClipsX');
+    expect(schema.url).toBe(localizedUrl(locale, '/blog'));
+    expect(schema.inLanguage).toBe(locale);
+    expect(schema.mainEntity.numberOfItems).toBe(blogPosts.length);
+    expect(schema.mainEntity.itemListElement).toEqual(blogPosts.map((post, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: pick(post.title, locale),
+      url: articleMetadata(post, locale).alternates?.canonical,
+    })));
   });
 });

@@ -26,3 +26,21 @@ export function articleSchema(post: BlogPost, locale: Locale) {
     image: new URL(post.image.src, siteConfig.url).href,
   };
 }
+
+export function blogSchema(posts: BlogPost[], locale: Locale, name: string, description: string) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name, description, inLanguage: locale, url: localizedUrl(locale, '/blog'),
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: posts.length,
+      itemListElement: posts.map((post, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name: pick(post.title, locale),
+        url: localizedUrl(locale, `/blog/${post.slug}`),
+      })),
+    },
+  };
+}

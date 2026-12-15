@@ -2,10 +2,12 @@ import type { BlogPost } from './blog';
 import { l } from './marketing';
 
 export const clipboardRecovery: BlogPost = {
+  category: 'guides',
   slug: 'clipboard-history-disappeared-recover',
   date: '2026-12-06',
   topic: l('Clipboard workflows', 'クリップボード活用'),
   title: l('Clipboard history disappeared? What you can recover', 'クリップボード履歴が消えたときに確認すること'),
+  excerpt: l('Check where a missing clip might still exist on Windows or Mac.', 'Windows と Mac で、コピーした内容がまだ残っている場所を探します。'),
   description: l('Find a missing clip on Windows or Mac, check where the content still exists, and learn what to save before a restart.', 'Windows や Mac で消えたクリップを探し、元の内容が残っている場所や、再起動前に保存しておきたいものを確認します。'),
   takeaway: l('Check the current clipboard and any history that was recording when you copied. If the entry is gone, look for another copy in the original app, a paste destination, or a saved version.', 'まず現在のクリップボードと、コピー時に有効だった履歴を確認します。履歴に見つからなければ、コピー元、貼り付け先、ファイルの過去のバージョンを探しましょう。'),
   image: {

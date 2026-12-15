@@ -2,10 +2,14 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import sharp from 'sharp';
-import { blogPosts, blogText, readingMinutes } from './blog';
+import { blogCategories, blogPosts, blogText, readingMinutes } from './blog';
 import { pick } from './marketing';
 
 describe('published blog content', () => {
+  it('offers only populated categories and includes every post in a filter', () => {
+    expect(new Set(blogPosts.map(post => post.category))).toEqual(new Set(Object.keys(blogCategories)));
+  });
+
   it('orders posts by date, with the ClipsX vs Win+V comparison first', () => {
     expect(blogPosts.map(post => post.slug)).toEqual([
       'clipsx-vs-winv', 'clipboard-history-disappeared-recover', 'ai-clipboard-managers-compared', 'windows-clipboard-history-not-working', 'windows-clipboard-history-limit', 'mac-clipboard-history-limit', 'rewrite-work-message-local-ai-windows',

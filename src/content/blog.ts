@@ -24,9 +24,19 @@ export type BlogSection = {
   details?: { summary: Localized; paragraphs: Localized[] };
   links?: BlogLink[];
 };
+export const blogCategories = {
+  guides: l('Guides', 'ガイド'),
+  ai: l('AI & automation', 'AI・自動化'),
+  comparisons: l('Comparisons', '比較'),
+  privacy: l('Privacy', 'プライバシー'),
+  extensions: l('Extensions', '拡張機能'),
+};
+
 export type BlogPost = {
+  category: keyof typeof blogCategories;
   slug: string;
   title: Localized;
+  excerpt: Localized;
   description: Localized;
   topic: Localized;
   date: string;
@@ -39,9 +49,11 @@ export type BlogPost = {
 };
 
 const localFirst: BlogPost = {
+  category: 'privacy',
   slug: 'local-first-is-a-data-boundary', date: '2026-09-06',
   topic: l('Privacy', 'プライバシー'),
   title: l('Local-first is a data boundary, not a badge', 'ローカルファーストは飾りではなくデータ境界'),
+  excerpt: l('See what stays on your device and what changes when you connect a service.', '端末に残るデータと、外部サービスとの連携で変わる点を解説します。'),
   description: l('What stays on your device, what an optional account changes, and what to check before connecting a service.', '端末内に残るデータ、任意アカウントの役割、外部サービスを接続する前に確認したいこと。'),
   takeaway: l('Capture, search, and reuse clips without an account. Optional connections have their own data boundaries; choosing them should be a separate decision.', 'アカウントなしで保存・検索・再利用できます。任意の接続先にはそれぞれデータの境界があり、利用するかどうかを個別に選ぶことが大切です。'),
   image: { src: '/images/blog/local-first.webp', width: 1600, height: 900,
@@ -83,11 +95,13 @@ const localFirst: BlogPost = {
 };
 
 const meaningSearch: BlogPost = {
+  category: 'ai',
   slug: "meaning-search-with-ollama",
   date: "2026-09-20",
   modifiedDate: "2026-11-07",
   topic: l("Local AI", "ローカル AI"),
   title: l("Search clipboard history by meaning with Ollama", "Ollama でクリップボード履歴を意味から検索する"),
+  excerpt: l('Find a clip even when you can’t remember the exact words you copied.', 'コピーした言葉を思い出せなくても、意味を手がかりに検索できます。'),
   description: l("Use local embeddings to find a saved clip by its meaning. Compare search modes, follow the setup checklist, and inspect the original.", "ローカル埋め込みで、保存済みクリップを意味から探します。検索方法の比較、設定手順、原文確認をまとめました。"),
   takeaway: l("Start with exact search. Add Meaning Search when you remember the idea but not the wording; text generation is optional.", "まず文字検索を使い、表現を忘れたときに意味検索を追加します。文章生成の設定は任意です。"),
   overview: {
@@ -246,8 +260,10 @@ const meaningSearch: BlogPost = {
 };
 
 const extensions: BlogPost = {
+  category: 'extensions',
   slug: 'why-clipboard-extensions-need-boundaries', date: '2026-10-04', topic: l('Extensions', '拡張機能'),
   title: l('Why clipboard extensions need boundaries', 'クリップボード拡張に境界が必要な理由'),
+  excerpt: l('See how ClipsX limits what extensions can do with sensitive clips.', '拡張機能が機密情報を扱う際の制限を解説します。'),
   description: l('You copy API tokens, customer records, and private messages every day. Here is how WebAssembly sandboxing lets you format and transform snippets without leaking your clipboard.', 'APIトークンや顧客情報を含むクリップボード。WebAssemblyサンドボックスで機密漏洩を防ぎながら安全に拡張機能を動かす仕組みを解説。'),
   takeaway: l('Your clipboard holds high-value secrets. Run extensions for specific jobs inside an isolated WebAssembly sandbox, and treat network access as an explicit boundary decision.', 'クリップボードには機密情報が集まります。拡張機能は独立したWebAssembly環境で動かし、通信権限は慎重に判断することが重要です。'),
   image: { src: '/images/blog/extension-boundaries.webp', width: 1600, height: 900,
@@ -291,11 +307,13 @@ const extensions: BlogPost = {
 };
 
 const clipboardMcp: BlogPost = {
+  category: 'ai',
   slug: "connect-your-assistant-to-clipboard-with-mcp",
   date: "2026-10-25",
   modifiedDate: "2026-11-07",
   topic: l("Assistant workflows", "AI アシスタント連携"),
   title: l("Search clipboard history from Codex and Claude Code", "Codex や Claude Code からクリップボード履歴を検索・参照する"),
+  excerpt: l('Give your coding assistant read-only access to selected clips with MCP.', 'MCP で、許可したクリップだけを AI に読み取り専用で共有します。'),
   description: l("Connect developer assistants like Codex and Claude Code to local clipboard history using MCP. Grant scoped, read-only access to query past clips and verify citations against source evidence.", "Model Context Protocol（MCP）を通じて、Codex や Claude Code をローカルの ClipsX 履歴と接続。読み取り専用の権限で過去のクリップを検索し、回答の根拠を原文と直接照合する方法を解説します。"),
   takeaway: l("Scoped read-only MCP access provides AI assistants with historical context without giving them write permissions. You maintain full granular authority over what gets exposed.", "クリップの検索・参照には、読み取り専用のスコープで十分です。アシスタントに書き込み権限を与えることなく、共有する情報の境界を自分で細かく制御できます。"),
   overview: {
@@ -527,10 +545,12 @@ const clipboardMcp: BlogPost = {
 };
 
 const windowsClipboardLimit: BlogPost = {
+  category: 'guides',
   slug: "windows-clipboard-history-limit",
   date: "2026-11-26",
   topic: l("Windows workflows", "Windows 活用"),
   title: l("Windows 11 clipboard history: the 25-item limit and how to overcome it", "Windows 11 クリップボード履歴の「25件制限」：消える原因と容量不足の解決策"),
+  excerpt: l('Learn what Windows keeps, what it skips and what survives a restart.', 'Windows が保存する内容と再起動後も残る項目を確認しましょう。'),
   description: l("Windows 11 clipboard history caps out at 25 items, ignores clips over 4 MB, and purges unpinned entries on reboot, with no registry setting to raise the ceiling. Here is how the limit works and what to use when you outgrow it.", "Windows 11 のクリップボード履歴は最大25件で頭打ちになり、4MB超のデータは保存されず、再起動で未ピン留めの項目がすべて消去されます。レジストリや設定で上限を増やす裏技もありません。その仕組みと、制限を気にせず作業するための現実的な解決策を解説します。"),
   takeaway: l("Win+V keeps up to 25 entries and clears unpinned items on restart. Pin a few clips you use often, or save important ones separately. Searchable history can help if you regularly look for older copies.", "Win+V に残るのは最大25件で、未ピン留めの項目は再起動で消えます。よく使う項目はピン留めし、大切な内容は別の場所に保存しましょう。古いコピーをよく探すなら、検索できる履歴が役立ちます。"),
   image: { src: "/images/blog/windows-clipboard-overflow.webp", width: 1600, height: 900,
@@ -634,10 +654,12 @@ const windowsClipboardLimit: BlogPost = {
 };
 
 const macClipboardHistory: BlogPost = {
+  category: 'guides',
   slug: "mac-clipboard-history-limit",
   date: "2026-11-17",
   topic: l("macOS workflows", "Mac 活用"),
   title: l("Mac clipboard history: the 7-day Spotlight limit and how to keep copies longer", "Mac のクリップボード履歴：Spotlight の7日間の上限と、コピーを長く残す方法"),
+  excerpt: l('Find recent copies in Spotlight and save the ones you’ll need later.', 'Spotlight で最近のコピーを探し、必要なものを保存しましょう。'),
   description: l("Find clipboard history in Spotlight, check how long it keeps copies on your version of macOS, and choose how to save anything you want to keep longer.", "Spotlight でクリップボード履歴を開き、お使いの macOS で何日間保持できるかを確認しましょう。長く残したいコピーの保存方法も紹介します。"),
   takeaway: l("Spotlight keeps recent copies for up to seven days. If you want to keep a particular copy longer, save it to Notes before it expires. A searchable history can help if you routinely look for older copies.", "Spotlight は最近のコピーを最大7日間保持します。長く残したい内容は、期限が切れる前に「メモ」などへ保存しましょう。古いコピーを日常的に探すなら、検索できる履歴が役立ちます。"),
   image: { src: "/images/blog/mac-clipboard-spotlight.webp", width: 1600, height: 900,
@@ -750,10 +772,12 @@ const macClipboardHistory: BlogPost = {
 };
 
 const windowsClipboardNotWorking: BlogPost = {
+  category: 'guides',
   slug: "windows-clipboard-history-not-working",
   date: "2026-11-28",
   topic: l("Windows workflows", "Windows 活用"),
   title: l("Windows clipboard history not working? 7 fixes for Win+V", "Windows のクリップボード履歴が使えない？Win+V を直す7つの方法"),
+  excerpt: l('Check your settings and find out why some copies never appear.', '履歴の設定を確認し、コピーが表示されない原因を探ります。'),
   description: l("Win+V shows nothing? Try these 7 fixes, from turning history on to checking the policy that greys it out. Learn which copies Windows can still show.", "Win+V に何も表示されないときは、履歴をオンにするところから、設定をグレーアウトさせるポリシーの確認まで、7つの対処法を試しましょう。Windows の履歴に残る項目の条件も紹介します。"),
   takeaway: l("Test Win+V with two fresh plain-text copies. If both appear, clipboard history is working. Check the retention limits if only an older item is missing.", "短いプレーンテキストを2つコピーして、Win+V に表示されるか確認しましょう。両方が出れば履歴は機能しています。古い項目だけが見つからないときは、履歴の保持条件を確認してください。"),
   image: {
@@ -943,10 +967,12 @@ const windowsClipboardNotWorking: BlogPost = {
 };
 
 const aiClipboardComparison: BlogPost = {
+  category: 'comparisons',
   slug: "ai-clipboard-managers-compared",
   date: "2026-12-05",
   topic: l("Comparisons", "比較"),
   title: l("AI clipboard managers compared: what the AI does, what it costs, and what happens to your secrets", "AIクリップボードマネージャーを比較：AIが実際に行うこと、価格、そして秘密情報の扱い"),
+  excerpt: l('Compare eight apps on features, price and how they handle passwords.', '8 つのアプリの機能、料金、パスワードの扱いを比較します。'),
   description: l("Eight AI clipboard managers compared on what the AI actually does, what each one costs, how they treat copied passwords and keys, and which ones offer MCP.", "AIクリップボードマネージャー8製品を、AIが実際に行うこと、価格、コピーしたパスワードやキーの扱い、MCPへの対応という観点で比較します。"),
   takeaway: l("Start free: ClipsX, Clipth, Advanced Paste and the free Clypy plan cover the four AI jobs between them. Pay only for a specific need, such as phone sync or the stronger secret handling in Stashcut and RAAD.", "まずは無料から始めましょう。ClipsX、Clipth、Advanced Paste、Clypyの無料プランで、AIの4つの仕事はひと通りカバーできます。支払うのは、スマホとの同期や、StashcutやRAADの手厚いシークレット保護など、具体的に必要なものがあるときだけで十分です。"),
   image: {
@@ -1084,10 +1110,12 @@ const aiClipboardComparison: BlogPost = {
 };
 
 const clipsxVsWinV: BlogPost = {
+  category: 'comparisons',
   slug: "clipsx-vs-winv",
   date: "2026-12-15",
   topic: l("Comparisons", "比較"),
   title: l("ClipsX vs Win+V: clipboard history past the 25 item limit", "Win+V と ClipsX を比較。25件制限を超えるクリップボード履歴"),
+  excerpt: l('When is Win+V enough? See how the two tools handle large clips, search and restarts.', 'Win+V で十分な場面は？ 大きなデータのコピー、履歴の検索、再起動後の保存を比較します。'),
   description: l("Win+V stops at 25 items, drops clips over 4 MB, and clears unpinned items on restart. ClipsX keeps searchable history on your device. An honest comparison, including where Win+V wins.", "Win+V は25件まで、4 MB 超のコピーは残らず、ピン留めしていない項目は再起動で消えます。ClipsX は検索できる履歴を端末内に残します。Win+V が勝つ点も含めた、正直な比較です。"),
   takeaway: l("Win+V is fine for quick copy and paste on one Windows PC. If you search old clips, copy large logs or images, or want history that survives restarts, ClipsX keeps it on your device, free and open source.", "1台の Windows PC でさっとコピーして貼るだけなら Win+V で十分です。古いコピーを検索する人、大きなログや画像をコピーする人、再起動後も履歴を残したい人には、端末内に履歴を残す無料のオープンソース、ClipsX が向いています。"),
   image: {
