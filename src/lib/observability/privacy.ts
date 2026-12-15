@@ -10,6 +10,7 @@ const IDENTIFIER = /^(?:\d{6,}|[0-9a-f]{8}-[0-9a-f-]{27,}|[A-Za-z0-9_-]{24,})$/i
 // Keep article content out of the client-side observability bundle.
 const PUBLIC_BLOG_SLUGS = new Set([
   'ai-clipboard-managers-compared',
+  'clipsx-vs-winv',
   'clipboard-history-disappeared-recover',
   'connect-your-assistant-to-clipboard-with-mcp',
   'local-first-is-a-data-boundary',

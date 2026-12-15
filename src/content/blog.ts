@@ -628,6 +628,7 @@ const windowsClipboardLimit: BlogPost = {
   resources: [
     { label: l("Download ClipsX", "ClipsX をダウンロード"), href: "/download" },
     { label: l("Meaning Search setup", "意味検索の設定"), href: "https://docs.clipsx.app/meaning-search" },
+    { label: l("ClipsX vs Win+V compared", "Win+V と ClipsX を比較"), href: "/blog/clipsx-vs-winv" },
     { label: l("ClipsX on GitHub", "GitHub の ClipsX"), href: "https://github.com/azure06/clipsx" },
   ],
 };
@@ -1082,7 +1083,130 @@ const aiClipboardComparison: BlogPost = {
   ],
 };
 
-export const blogPosts: BlogPost[] = [clipboardRecovery, localMessageRewrite, localFirst, meaningSearch, extensions, clipboardMcp, windowsClipboardLimit, macClipboardHistory, windowsClipboardNotWorking, aiClipboardComparison].sort((a, b) => b.date.localeCompare(a.date));
+const clipsxVsWinV: BlogPost = {
+  slug: "clipsx-vs-winv",
+  date: "2026-12-15",
+  topic: l("Comparisons", "比較"),
+  title: l("ClipsX vs Win+V: clipboard history past the 25 item limit", "Win+V と ClipsX を比較。25件制限を超えるクリップボード履歴"),
+  description: l("Win+V stops at 25 items, drops clips over 4 MB, and clears unpinned items on restart. ClipsX keeps searchable history on your device. An honest comparison, including where Win+V wins.", "Win+V は25件まで、4 MB 超のコピーは残らず、ピン留めしていない項目は再起動で消えます。ClipsX は検索できる履歴を端末内に残します。Win+V が勝つ点も含めた、正直な比較です。"),
+  takeaway: l("Win+V is fine for quick copy and paste on one Windows PC. If you search old clips, copy large logs or images, or want history that survives restarts, ClipsX keeps it on your device, free and open source.", "1台の Windows PC でさっとコピーして貼るだけなら Win+V で十分です。古いコピーを検索する人、大きなログや画像をコピーする人、再起動後も履歴を残したい人には、端末内に履歴を残す無料のオープンソース、ClipsX が向いています。"),
+  image: {
+    src: "/images/blog/clipsx-vs-winv.webp",
+    width: 1600,
+    height: 900,
+    alt: l("The yellow clipboard mascot stands beside a tall searchable stack of clipboard cards, while a grey clipboard nearby loses its few cards.", "黄色いクリップボードのマスコットが、検索できるカードの高い山の横に立ち、近くの灰色のクリップボードからは数枚のカードがこぼれ落ちている。"),
+    caption: l("Win+V keeps 25 items and clears unpinned clips on restart. ClipsX keeps searchable history on your device.", "Win+V は25件までで、ピン留めしていない項目は再起動で消えます。ClipsX は検索できる履歴を端末内に残します。"),
+  },
+  sections: [
+    {
+      id: "the-short-answer",
+      title: l("The short answer", "まず結論"),
+      paragraphs: [
+        l("Win+V is fine for quick copy and paste. It stops at 25 items, drops clips over 4 MB, and clears unpinned items when you restart. ClipsX keeps history on your device, past those limits. It is free and open source.", "Win+V は、さっとコピーして貼り付ける用途には十分です。ただし履歴は25件までで、4 MB を超えるコピーは残らず、ピン留めしていない項目は再起動で消えます。ClipsX は履歴を端末内に保存し、その制限を超えて残せます。無料で、オープンソースです。"),
+        l("One disclosure first. ClipsX is made by the author of this site. That is why Win+V comes first in the table and ClipsX second.", "先に正直にお伝えします。ClipsX はこのサイトの運営者が作っているアプリです。そのため表では Win+V を先に、ClipsX を後に置いています。")
+      ],
+    },
+    {
+      id: "at-a-glance",
+      title: l("At a glance", "ひと目で比較"),
+      paragraphs: [
+        l("Win+V comes first and ClipsX second. The table covers capacity, restart behaviour, size, search, sync, platforms, price, secrets and assistant access.", "表では Win+V を先に、ClipsX を後に置いています。件数、再起動後の動作、サイズ、検索、同期、対応 OS、価格、シークレットの扱い、アシスタント連携を比べます。")
+      ],
+      table: {
+        caption: l("ClipsX vs Win+V compared", "Win+V と ClipsX の比較表"),
+        headers: [l("Item", "項目"), l("Win+V (built into Windows)", "Win+V（Windows 標準）"), l("ClipsX", "ClipsX")],
+        rows: [
+          [l("History capacity", "履歴の件数"), l("Up to 25 items. Copying a 26th removes the oldest unpinned item", "最大25件。26件目をコピーすると、ピン留めしていない最も古い項目が消えます"), l("Keeps 1,000 ordinary clips by default. The setting can be raised or set to no cap", "既定で通常のクリップを1,000件まで保存。設定で件数を変えたり、上限なしにしたりできます")],
+          [l("After a restart", "再起動後"), l("Only pinned items remain", "ピン留めした項目だけ残ります"), l("Saved history remains after a restart", "保存した履歴は再起動後も残ります")],
+          [l("Size per clip", "1件あたりのサイズ"), l("Up to 4 MB. Text, HTML and bitmap images", "4 MB まで。テキスト、HTML、ビットマップ画像に対応"), l("Up to 50 MB per clip by default. Text, HTML, RTF, images, files, PDFs and more", "既定で1件あたり50 MB まで。テキスト、HTML、RTF、画像、ファイル、PDF などに対応")],
+          [l("Search", "検索"), l("No search. You scroll and look", "検索機能はありません。目でスクロールして探します"), l("Keyword search. Meaning Search is optional and needs an Ollama embedding model you pick yourself", "キーワード検索ができます。意味検索は任意で、Ollama の埋め込みモデルを自分で選んで設定します")],
+          [l("Sync", "同期"), l("Text can sync to your other Windows devices through your Microsoft account", "Microsoft アカウントで、他の Windows デバイスへテキストを同期できます"), l("No clipboard sync. History stays on the device", "クリップボードの同期はありません。履歴は端末内だけに残ります")],
+          [l("Platforms", "対応 OS"), l("Windows only", "Windows のみ"), l("Windows, macOS and Linux (Linux is X11 only)", "Windows、macOS、Linux（Linux は X11 のみ）")],
+          [l("Price and source", "価格と公開形態"), l("Built into Windows. Closed source", "Windows に標準搭載。ソースコードは非公開"), l("Free and open source (Apache-2.0). No account needed", "無料。オープンソース（Apache-2.0）。アカウント不要")],
+          [l("Passwords and API keys", "パスワードや API キー"), l("Copied content stays in history as it is", "コピーした内容は履歴にそのまま残ります"), l("A built in detector recognises known credential shapes. Turn on \"Don't save detected secrets\" and recognised credentials are not saved to history", "認識できる認証情報を検出する機能が組み込まれています。「検出したシークレットを保存しない」設定をオンにすると、履歴に保存しません")],
+          [l("AI assistant access", "AI アシスタント連携"), l("None", "ありません"), l("Built in MCP server, off by default, 8 tools, read only grant by default. Recall can answer questions about your history", "MCP サーバーを内蔵。既定ではオフで、ツールは8つ、初期の権限は読み取り専用です。履歴に質問できる Recall もあります")],
+        ],
+      },
+    },
+    {
+      id: "where-winv-falls-short",
+      title: l("Where Win+V falls short", "Win+V の弱いところ"),
+      paragraphs: [
+        l("The main wall is the 25 item cap. A link or snippet you copied in the morning can be pushed out by the afternoon if you copy a lot. Nothing warns you when it happens.", "一番の壁は25件という上限です。朝コピーしたリンクやコードも、その後にコピーを重ねれば、夕方には押し出されて消えています。警告は出ません。"),
+        l("Size is the second wall. A clip over 4 MB never enters history. A high resolution screenshot or a long log can fail to save without any message.", "次にサイズです。1件あたり4 MB を超えるコピーは履歴に残りません。高解像度のスクリーンショットや長いログが、知らないうちに保存されていないことがあります。"),
+        l("Restart is the third. Unpinned items are cleared every time the PC restarts, including restarts for Windows Update.", "再起動でも消えます。ピン留めしていない項目は、PC を再起動するとすべて消去されます。Windows Update の再起動でも同じです。"),
+        l("Finding things is also limited. There is no search, no tags and no date filter. You scroll the panel and look with your eyes, which gets painful as the list grows.", "探す手段も限られています。検索もタグも日付の絞り込みもなく、パネルをスクロールして目で探すしかありません。項目が増えるほど、この探し方はつらくなります。"),
+        l("Win+V has clear strengths too. There is nothing to install, it is already on the PC. Pinned items survive restarts and Clear all. With sync on, copied text follows you to your other Windows devices. If you copy a few things a day, you may never hit the 25 item limit, and the built in tool is enough.", "ただし、Win+V にもはっきりした強みがあります。インストール不要で、すでに PC に入っています。ピン留めした項目は再起動や「すべてクリア」でも守られます。同期をオンにすれば、コピーしたテキストが他の Windows デバイスでも使えます。1日に数回しかコピーしない人なら、25件の制限にぶつかることはまずありません。その場合は標準機能で十分です。")
+      ],
+    },
+    {
+      id: "where-clipsx-falls-short",
+      title: l("Where ClipsX falls short", "ClipsX の弱いところ"),
+      paragraphs: [
+        l("It is another app to install and keep running. It does not have the zero effort feel of a built in feature.", "まず、もう1つアプリをインストールして、動かし続ける必要があります。標準機能のような手軽さはありません。"),
+        l("There is no sync. History stays on that one device, so a clip does not follow you to another PC or to your phone. There is no mobile app. On Linux it is X11 only, with no Wayland support.", "同期もありません。履歴はその端末の中だけに残るので、別の PC やスマートフォンで同じコピーを使うことはできません。モバイルアプリもありません。Linux 版は X11 のみで、Wayland には対応していません。"),
+        l("History uses your disk. By default it keeps 1,000 ordinary clips and up to 50 MB per clip, so it does not grow without limit. You can change those settings, but the storage is your own drive.", "履歴は端末のディスクを使います。既定では通常のクリップが1,000件、1件あたり50 MB までという上限があり、無制限に溜まり続けるわけではありません。上限は設定で変えられますが、保存場所は自分のディスクです。"),
+        l("Meaning Search needs setup. You pick an Ollama embedding model yourself, and there is no default model ready to go. Keyword search works without any model.", "意味検索は設定が必要です。Ollama の埋め込みモデルを自分で選ぶ必要があり、最初から用意された既定のモデルはありません。キーワード検索だけなら、モデルなしで使えます。"),
+        l("The secret detector has limits too. It recognises known credential shapes. A bare password with no recognisable shape will not be flagged.", "シークレット検出にも限界があります。検出できるのは、既知の認証情報の形に当てはまるものです。形のない、ただのパスワード文字列までは判定できません。"),
+        l("ClipsX is also a young project, started in February 2026. It does not have the track record of a built in Windows feature.", "そして ClipsX は2026年2月に始まったばかりの若いプロジェクトです。実績の長さでは標準機能に及びません。")
+      ],
+    },
+    {
+      id: "who-each-one-is-for",
+      title: l("Who each one is for", "どちらが向いているか"),
+      paragraphs: [
+        l("Win+V suits light, same day copy and paste on one Windows PC. Pin a few snippets you reuse and you are probably done.", "Win+V が向いているのは、1台の Windows PC で、その日のうちに貼り付ける使い方をする人です。よく使う定型文をいくつかピン留めしておけば、それで足りることが多いはずです。"),
+        l("ClipsX suits people who search old clips. It also fits copying large logs or images, wanting history that survives restarts, and working across Windows, macOS and Linux. If you cannot tell in advance which copy you will need later, history that does not quietly disappear makes a real difference.", "ClipsX が向いているのは、古いコピーを検索して探す人です。大きなログや画像をコピーする人、再起動をまたいで履歴を残したい人、Windows と macOS と Linux を行き来する人にも向いています。どのコピーが後で必要になるか分からない、という働き方なら、履歴が勝手に消えないことが効いてきます。")
+      ],
+    },
+    {
+      id: "how-this-was-checked",
+      title: l("How this was checked", "確認方法"),
+      paragraphs: [
+        l("The Win+V limits were checked on Microsoft's own support page, \"Using the clipboard\", on 15 December 2026. The 25 entry limit, the 4 MB per item limit, clearing on restart except pinned items, pinning and cloud sync are all stated there.", "Win+V の制限は、Microsoft の公式サポートページ「クリップボードの使用」で2026年12月15日に確認しました。25件の上限、1件あたり4 MB、再起動でピン留め以外が消えること、ピン留めとクラウド同期の仕様は、すべてそのページに書かれています。"),
+        l("The ClipsX rows were checked the same day against the app repository (github.com/azure06/clipsx) and the live docs (docs.clipsx.app). The default clip count and size limit come from the settings code. The secret setting name comes from the app's own interface text.", "ClipsX の各項目は、同じ日にアプリのリポジトリ（github.com/azure06/clipsx）と公式ドキュメント（docs.clipsx.app）で確認しました。件数とサイズの既定値は設定のコードで、シークレット検出の設定名はアプリ内の日本語表示で確認しています。")
+      ],
+    },
+    {
+      id: "faq",
+      title: l("Frequently asked questions", "よくある質問"),
+      paragraphs: [
+        l("Can I raise the Win+V 25 item limit?", "Win+V のクリップボード履歴の25件制限は、設定で増やすことができますか？"),
+        l("No. Microsoft's page states the history is limited to 25 copied entries. When you copy a 26th item, the oldest unpinned entry is removed automatically.", "増やせません。Microsoft の公式ページでは、履歴は25件までと明記されています。26件目をコピーすると、ピン留めしていない最も古い項目が自動で削除されます。"),
+        l("Can a registry edit raise the limit?", "レジストリを編集すれば、25件の上限や4 MB の制限を上げられますか？"),
+        l("No. There is no setting, registry key or policy that raises the 25 item cap or the 4 MB limit. Registry tricks shared online are ignored by Windows.", "上げられません。25件の上限や4 MB の制限を引き上げる設定、レジストリキー、ポリシーは用意されていません。ネット上で紹介されているレジストリの裏技は、Windows に無視されます。"),
+        l("Why does my history disappear after a restart?", "PC を再起動するとクリップボード履歴が消えるのは、どういう仕様ですか？"),
+        l("That is how Windows works. Clipboard history is cleared each time you restart your PC, except for items you pinned. ClipsX saves history on the device, so it remains after a restart.", "Windows の仕様です。ピン留めしていない項目は再起動のたびに消去されます。残したい項目は、再起動前にピン留めしておく必要があります。ClipsX の履歴は端末に保存されるため、再起動後も残ります。"),
+        l("Is it safe to copy passwords and API keys?", "パスワードや API キーのような機密情報をコピーしても大丈夫ですか？"),
+        l("With Win+V, copied content stays in history, and anyone who presses Win+V on your unlocked PC can see it. ClipsX has a built in secret detector, and with \"Don't save detected secrets\" turned on, recognised credentials are not saved to history. It cannot catch every secret, so care is still needed.", "Win+V では、コピーした内容がそのまま履歴に残り、ロックされていない PC で Win+V を押した人なら誰でも見られます。ClipsX には認証情報を検出する機能が組み込まれていて、「検出したシークレットを保存しない」をオンにすると、認識できた認証情報は履歴に保存されません。ただし、すべての秘密を検出できるわけではないので、扱いには注意が必要です。"),
+        l("What does ClipsX cost, and do I need an account?", "ClipsX はいくらですか？アカウント登録は必要ですか？料金プランはありますか？"),
+        l("Nothing. It is free and open source under Apache-2.0, with no account needed. It runs on Windows, macOS and Linux.", "無料です。オープンソース（Apache-2.0）で、アカウントも必要ありません。Windows、macOS、Linux で使えます。")
+      ],
+    },
+    {
+      id: "closing",
+      title: l("Closing", "まとめ"),
+      paragraphs: [
+        l("If the 25 item cap, the 4 MB limit and restart clearing do not bother you, Win+V is fine as it is. If you often hunt for older copies, a history that stays on your device and can be searched is worth trying.", "25件と4 MB と再起動、この3つに困っていないなら、Win+V のままで問題ありません。古いコピーを探すことが多いなら、履歴を端末に残して検索できる道具を試す価値があります。"),
+        l("The links below cover the download, the source code, and the related guides on the Windows limits, history that stops working, and history that disappears.", "下のリンクから、ダウンロード、ソースコード、関連記事に進めます。Windows の制限、履歴が動かないとき、履歴が消えたときの記事と、意味検索の設定方法です。")
+      ],
+      links: [
+        { label: l("Download ClipsX", "ClipsX をダウンロード"), href: "/download" },
+        { label: l("ClipsX on GitHub", "GitHub の ClipsX"), href: "https://github.com/azure06/clipsx" },
+        { label: l("The Windows limits explained", "Windows の制限そのものを解説した記事"), href: "/blog/windows-clipboard-history-limit" },
+        { label: l("Fixes when history stops working", "履歴が動かないときの対処法"), href: "/blog/windows-clipboard-history-not-working" },
+        { label: l("What to check when history disappears", "消えた履歴の確認方法"), href: "/blog/clipboard-history-disappeared-recover" },
+        { label: l("Meaning Search setup in the docs", "意味検索の設定方法（公式ドキュメント）"), href: "https://docs.clipsx.app/meaning-search" },
+      ],
+    },
+  ],
+  resources: [
+    { label: l("Download ClipsX", "ClipsX をダウンロード"), href: "/download" },
+    { label: l("ClipsX on GitHub", "GitHub の ClipsX"), href: "https://github.com/azure06/clipsx" },
+    { label: l("The Windows limits explained", "Windows の制限そのものを解説した記事"), href: "/blog/windows-clipboard-history-limit" },
+  ],
+};
+export const blogPosts: BlogPost[] = [clipboardRecovery, localMessageRewrite, localFirst, meaningSearch, extensions, clipboardMcp, windowsClipboardLimit, macClipboardHistory, windowsClipboardNotWorking, aiClipboardComparison, clipsxVsWinV].sort((a, b) => b.date.localeCompare(a.date));
 
 export function blogText(post: BlogPost, locale: Locale): string {
   return [post.title, post.description, post.takeaway,
