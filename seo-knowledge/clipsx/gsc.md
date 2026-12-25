@@ -3,56 +3,53 @@
 Source: Google Search Console via signed-in browser (no connector exists).
 Data lags ~2-3 days. Never fill gaps with estimates.
 
-## Latest snapshot - checked 2026-12-21, data through 2026-12-19
+## Latest snapshot - checked 2026-12-25, data through 2026-12-23
 
-Performance, last 28 days (Nov 22-Dec 19):
-- 23 clicks, 377 impressions, CTR 6.1%, avg position 11.1
-- Last 7 days (Dec 13-Dec 19): 8 clicks, 126 impressions, CTR 6.3%, avg position 10.8
-- Top queries (28d, 18 total, ALL rows checked): "clipsx" 14/145 (exact filter);
-  "ai clipboard" 0/8; "clip x" 0/7; "clips x" 0/7; "clipx" 0/6;
-  "clipboard enhancer" 0/5; "cliplex" 0/5; "clipsdx" 0/4; "clipboard ai" 0/3;
-  "clipboard manager for ai" 0/3; "clipboard monitor" 0/2; "clips-x" 0/2;
-  "semantic clipboard search" 0/2; "clips a extension" 0/1;
-  "x-rated clipboard" 0/1; クリップボード x 0/1
-- Top queries (7d, 13 total, ALL rows checked): "clipsx" 5/33 (exact filter);
-  "clip x" 0/5; "clipboard enhancer" 0/5; "ai clipboard" 0/4; "cliplex" 0/4;
-  "clipx" 0/3; "clipboard ai" 0/3; "clips x" 0/3; "clipboard monitor" 0/2;
-  "clipsdx" 0/2; "clipboard manager for ai" 0/1; "clips a extension" 0/1;
-  "x-rated clipboard" 0/1
+Performance, last 28 days (Nov 26-Dec 23):
+- 30 clicks, 453 impressions, CTR 6.6%, avg position 11.7
+- Last 7 days (Dec 17-Dec 23): 10 clicks, 171 impressions, CTR 5.8%, avg position 10.4
+- Top queries (28d, 23 total, ALL rows checked): "clipsx" 20/147 (exact filter);
+  "clips-x" 1/7 (brand variant); "x-rated clipboard" 0/8; "clips" 0/5;
+  "clipx" 0/5; "clips x" 0/4; "clipboard x" 0/3; "clip x" 0/3;
+  "clipsx app" 0/3; "clipsex" 0/2. Remaining rows 0-click brand variants.
+- Top queries (7d, 17 total, ALL rows checked): "clipsx" 9/36 (exact filter);
+  "x-rated clipboard" 0/5; "clips" 0/3; "clipx" 0/3; "clips-x" 0/2;
+  "clips x" 0/2; "clipboard x" 0/2; "clip x" 0/1; "clipsx app" 0/1;
+  "clipsex" 0/1. Only "clipsx" has clicks in 7d.
 - **Zero generic non-brand query clicks in the full query lists of both
-  windows; only "clipsx" has clicks. The first generic click is still
-  NOT confirmed. Generic impressions are appearing (ai clipboard,
-  clipboard enhancer, clipboard ai, clipboard manager for ai,
-  semantic clipboard search) but with 0 clicks.**
-- Top pages (28d, 10 rows): /en 20/282; /ja/developers 1/1;
-  /en/download 0/51; /en/product 0/42; /en/pricing 0/20; /ja 0/9;
-  /extensions/clipsx-chrome 0/7; docs/ 0/2; docs/assistant-setup 0/2;
-  docs/extensions 0/2
-- Top pages (7d): /en 7/92; /ja/developers 1/1; /en/download 0/44;
-  /en/product 0/26; /en/pricing 0/12; /ja 0/6;
-  /extensions/clipsx-chrome 0/6; docs/ 0/1; docs/assistant-setup 0/1;
-  docs/extensions 0/1
-- vs 2026-12-20 (data through Dec 18): clicks 22 to 23, impressions 367 to 377,
-  CTR 6% to 6.1%, position 11.2 to 11.1; 7d 7/116/6%/11.7 to 8/126/6.3%/10.8.
-- **Data-quality note: some non-key page rows are discontinuous with the
-  Dec 20 snapshot (for example /en/download 2/104 to 0/51, /en/product
-  1/85 to 0/42), so do not read those as one-day moves. Header totals,
-  "clipsx" query and /en page are continuous and exact-filter verified.**
+  windows; only "clipsx" and brand variant "clips-x" (28d) have clicks.
+  The first generic click is still NOT confirmed. No ai clipboard,
+  clipboard manager or クリップボード 履歴 mac rows appear in either window.**
+- Top pages (28d, 20 rows total): /en 25/317 (exact filter);
+  /en/download 3/117; /ja 1/41; /en/product 1/58; /en/pricing 0/34;
+  /en/developers 0/21; /extensions 0/18; /en/blog 0/10; /en/faq 0/7;
+  /ja/developers 0/5
+- Top pages (7d, 15 rows total): /en 9/113 (exact filter);
+  /en/download 1/66; /en/product 0/23; /ja 0/14; /en/pricing 0/13;
+  /en/developers 0/8; /extensions 0/8; /en/faq 0/3; /en/blog 0/3;
+  /ja/developers 0/2
+- vs 2026-12-24 (data through Dec 22): 28d clicks 27 to 30, impressions
+  430 to 453, CTR 6.3% to 6.6%, position 10.7 to 11.7. 7d clicks 7 to 10,
+  impressions 163 to 171, CTR 4.3% to 5.8%, position 9.7 to 10.4.
+- **Verification: tables re-read after fresh navigation with no differences,
+  and exact filters matched the "clipsx" query and /en page in both windows.
+  Some non-key query rows differ from the Dec 24 list, so they are not read
+  as one-day moves.**
 - Property note: sc-domain:clipsx.app (covers clipsx.app and docs.clipsx.app).
 
-Indexing (Page Indexing report dated Dec 18, was Dec 14):
-- 40 indexed, 181 not indexed (was 42/179, indexed -2)
-- 128 "Crawled - currently not indexed", 20 redirects (was 18), 15 404s,
-  12 "Discovered - currently not indexed", 3 noindex,
-  2 duplicate without user-selected canonical, 1 blocked by robots.txt,
-  0 duplicate Google chose different canonical. Buckets sum to 181.
-  Only bucket change is redirects 18 to 20. No watchlist page affected.
+Indexing (Page Indexing report dated Dec 21, was Dec 18):
+- 39 indexed, 183 not indexed (was 40/181, indexed -1, not-indexed +2)
+- 128 "Crawled - currently not indexed", 20 redirects, 15 404s,
+  12 "Discovered - currently not indexed", 5 noindex (was 3),
+  2 duplicate without user-selected canonical, 1 blocked by robots.txt.
+  Buckets sum to 183. Report does not name which page left the index;
+  no watchlist page affected.
 
-Live-verified indexed (URL Inspection, 2026-12-21), no state change:
-- /en (crawled Dec 20 04:31), /ja (crawled Dec 3 01:04),
-  /en/blog (recrawled Dec 20 18:56), /en/download (crawled Nov 18 16:51)
+Live-verified indexed (URL Inspection, 2026-12-25), no state change:
+- /en (crawled Dec 20 04:31), /ja (recrawled Dec 24 14:56),
+  /en/blog (crawled Dec 20 18:56), /en/download (crawled Dec 24 03:48)
 
-Live-verified still not indexed (URL Inspection, 2026-12-21), no change:
+Live-verified still not indexed (URL Inspection, 2026-12-25), no change:
 - docs/meaning-search (crawled Nov 10 09:00), docs/assistant-setup
   (Nov 10 08:58), docs/automation (Nov 10 08:58), docs/recall
   (Nov 11 15:07). No new crawl since Nov 10/11. No indexing requested.
@@ -108,3 +105,7 @@ Indexing requested 2026-11-10 (authorised by Gabriele):
 | 2026-12-19 | Nov 20-Dec 17 (28d) | 21 | 353 | Clicks 22 to 21, imp 351 to 353, pos 10.8 flat; 7d 9/119/7.6%/10.9 to 7/103/6.8%/10.3; **zero generic among ALL listed queries in both windows, first generic click still not confirmed**; /en 17/262; indexing report still Dec 14, totals 42/179 unchanged; no watchlist change (4 docs pages still crawled-not-indexed, no new crawl since Nov 10/11); **first 28d query breakdown read differed again, discarded after fresh re-read and exact filter**; no indexing requested |
 | 2026-12-20 | Nov 21-Dec 18 (28d) | 22 | 367 | Clicks 21 to 22, imp 353 to 367, pos 10.8 to 11.2; 7d 7/103/6.8%/10.3 to 7/116/6%/11.7; **zero generic among ALL listed queries in both windows, first generic click still not confirmed**; /en 18/267, recrawled Dec 20 04:31 still indexed; indexing report still Dec 14, totals 42/179 unchanged; no watchlist change (4 docs pages still crawled-not-indexed, no new crawl since Nov 10/11); **first reads differed again, discarded after fresh re-reads and exact filters**; no indexing requested |
 | 2026-12-21 | Nov 22-Dec 19 (28d) | 23 | 377 | Clicks 22 to 23, imp 367 to 377, pos 11.2 to 11.1; 7d 7/116/6%/11.7 to 8/126/6.3%/10.8; **zero generic among ALL listed queries in both windows (18 rows 28d, 13 rows 7d), first generic click still not confirmed; generic impressions appearing (ai clipboard 0/8, clipboard enhancer 0/5)**; /en 20/282, /en/blog recrawled Dec 20 18:56 still indexed; indexing report updated to Dec 18: 40/181 (was 42/179, indexed -2, redirects 18 to 20); no watchlist change (4 docs pages still crawled-not-indexed, no new crawl since Nov 10/11); some non-key page rows discontinuous with Dec 20, not read as one-day moves; no indexing requested |
+| 2026-12-22 | Nov 23-Dec 20 (28d) | 25 | 391 | Clicks 23 to 25, imp 377 to 391, pos 11.1 to 10.9; 7d 8/126/6.3%/10.8 to 7/127/5.5%/11.2; **zero generic among ALL listed queries in both windows (20 rows 28d, 14 rows 7d), first generic click still not confirmed; no generic rows at all today, so Dec 21 generic-impression rows look unreliable**; /en 21/280; indexing report still Dec 18, totals 40/181 unchanged; no watchlist change (4 docs pages still crawled-not-indexed, no new crawl since Nov 10/11); non-key rows discontinuous with Dec 21 but align with Dec 20, not read as one-day moves; no indexing requested |
+| 2026-12-23 | Nov 23-Dec 20 (28d) | 25 | 391 | IDENTICAL window and header totals to Dec 22, no new data day; 7d 7/127/5.5%/11.2 identical; **zero generic among ALL listed queries in both windows (20 rows 28d, 14 rows 7d), first generic click still not confirmed**; /en 21/280; indexing report still Dec 18, totals 40/181 unchanged; no watchlist change (4 docs pages still crawled-not-indexed, no new crawl since Nov 10/11); some non-key rows differ from Dec 22 for the same window, not read as moves; no indexing requested |
+| 2026-12-24 | Nov 25-Dec 22 (28d) | 27 | 430 | Clicks 25 to 27, imp 391 to 430, pos 10.9 to 10.7 (window advanced two days); 7d 7/163/4.3%/9.7 (was 7/127/5.5%/11.2); **zero generic among ALL listed queries in both windows (21 rows 28d, 13 rows 7d), first generic click still not confirmed**; /en 23/303, /en/download recrawled Dec 24 03:48 still indexed; indexing report still Dec 18, totals 40/181 unchanged; no watchlist change (4 docs pages still crawled-not-indexed, no new crawl since Nov 10/11); tables re-read and exact filters matched, no discrepancies; no indexing requested |
+| 2026-12-25 | Nov 26-Dec 23 (28d) | 30 | 453 | Clicks 27 to 30, imp 430 to 453, pos 10.7 to 11.7; 7d 10/171/5.8%/10.4 (was 7/163/4.3%/9.7); **zero generic among ALL listed queries in both windows (23 rows 28d, 17 rows 7d), only clipsx 20/147 and brand variant clips-x 1/7 have clicks, first generic click still not confirmed**; /en 25/317, /ja recrawled Dec 24 14:56 still indexed; indexing report updated to Dec 21: 39/183 (was 40/181, indexed -1, noindex 3 to 5); no watchlist change (4 docs pages still crawled-not-indexed, no new crawl since Nov 10/11); tables re-read and exact filters matched; no indexing requested |
